@@ -453,8 +453,9 @@ async function run() {
     syncChrome();
     const bar = document.querySelector(".topbar");
     const menu = document.querySelector("nav.nav");
+    const sub = document.querySelector("nav.subnav");
     const tabs = document.querySelector(".mobile-tabs");
-    const chromeTop = (bar ? bar.offsetHeight : 0) + (shown(menu) ? menu.offsetHeight : 0);
+    const chromeTop = (bar ? bar.offsetHeight : 0) + (shown(menu) ? menu.offsetHeight : 0) + (shown(sub) ? sub.offsetHeight : 0);
     const tabsH = shown(tabs) ? tabs.offsetHeight : 0;
     const top = (MOB ? 168 : Math.round(190 * UI())) + chromeTop;
     const bot = (MOB ? 210 : Math.round(250 * UI())) + tabsH;
@@ -470,7 +471,7 @@ async function run() {
   }
   function chromeZones() {
     const zones = [];
-    for (const el of [document.querySelector(".topbar"), document.querySelector("nav.nav"), document.querySelector(".mobile-tabs")]) {
+    for (const el of [document.querySelector(".topbar"), document.querySelector("nav.nav"), document.querySelector("nav.subnav"), document.querySelector(".mobile-tabs")]) {
       if (shown(el)) zones.push(rectOf(el));
     }
     return zones;
